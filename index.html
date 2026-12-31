@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple personal income and expense tracker.">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div><p class="eyebrow">PERSONAL FINANCE</p><h1>Expense Tracker</h1><p class="subtitle">Understand your money, one transaction at a time.</p></div>
+      <button id="exportBtn" class="button button-outline" type="button">Export CSV</button>
+    </header>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card balance-card"><span>Current balance</span><strong id="balance">$0.00</strong><small>Income minus expenses</small></article>
+      <article class="summary-card"><span>Total income</span><strong id="income" class="positive">$0.00</strong><small>Selected period</small></article>
+      <article class="summary-card"><span>Total expenses</span><strong id="expenses" class="negative">$0.00</strong><small>Selected period</small></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">TRANSACTION</p><h2 id="formTitle">Add transaction</h2></div></div>
+        <form id="transactionForm">
+          <label for="description">Description</label>
+          <input id="description" maxlength="70" placeholder="e.g. Grocery shopping" required>
+          <div class="form-row">
+            <div><label for="amount">Amount</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+            <div><label for="type">Type</label><select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+          </div>
+          <div class="form-row">
+            <div><label for="category">Category</label><select id="category"></select></div>
+            <div><label for="date">Date</label><input id="date" type="date" required></div>
+          </div>
+          <div class="form-actions"><button class="button" type="submit" id="saveBtn">Add transaction</button><button class="button button-quiet" type="button" id="cancelEdit" hidden>Cancel</button></div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Expense breakdown</h2></div></div>
+        <div id="chart" class="chart"><p class="empty">Add expenses to see your breakdown.</p></div>
+      </section>
+    </section>
+
+    <section class="panel transactions-panel">
+      <div class="section-heading transactions-heading"><div><p class="eyebrow">ACTIVITY</p><h2>Transactions</h2></div>
+        <div class="filters"><label class="sr-only" for="monthFilter">Filter by month</label><input id="monthFilter" type="month"><label class="sr-only" for="typeFilter">Filter by type</label><select id="typeFilter"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="transactionList"></tbody></table></div>
+      <p id="emptyState" class="empty">No transactions yet. Add your first transaction above.</p>
+    </section>
+    <footer>Expense Tracker · Your data stays in this browser.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
